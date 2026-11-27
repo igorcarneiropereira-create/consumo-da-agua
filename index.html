@@ -15,4 +15,51 @@
   section{max-width:900px;margin:25px auto;background:white;padding:25px;border-radius:15px;box-shadow:0 3px 10px rgba(0,0,0,.1)}
   h2{color:#0077b6;margin-bottom:12px}
   .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:15px}
-  .card{background:#caf0f8;padding:18px;border-radius
+  .card{background:#caf0f8;padding:18px;border-radius<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática Aplicada ao Consumo da Água</title>
+<style>
+body{font-family:Arial;background:#eef7ff;color:#1a2a3a;margin:0;padding:0;text-align:center}
+header{background:#0077b6;color:white;padding:30px 20px}
+.card{background:white;margin:20px;padding:20px;border-radius:12px;max-width:600px;margin-left:auto;margin-right:auto;text-align:left}
+input{padding:10px;width:90%;margin:5px 0}
+button{background:#0077b6;color:white;border:none;padding:12px 20px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Matemática Aplicada ao Consumo da Água</h1>
+<p>Como a matemática ajuda a economizar água</p>
+</header>
+
+<div class="card">
+<h2>💧 Quanto você gasta?</h2>
+<p>Banho (minutos):</p>
+<input type="number" id="banho" value="10">
+<p>Descargas por dia:</p>
+<input type="number" id="descarga" value="4">
+<br><br>
+<button onclick="calcular()">Calcular</button>
+<p id="resultado"></p>
+</div>
+
+<div class="card">
+<h2>📊 Dicas</h2>
+<p>✅ Banho de 5 min economiza 45 litros</p>
+<p>✅ Feche a torneira ao escovar os dentes</p>
+<p>✅ Reuse a água da chuva</p>
+</div>
+
+<script>
+function calcular(){
+let b=document.getElementById('banho').value*9;
+let d=document.getElementById('descarga').value*6;
+let total=b+d;
+document.getElementById('resultado').innerHTML="Você gasta <b>"+total+" litros</b> por dia só com banho e descarga!";
+}
+</script>
+</body>
+</html>
