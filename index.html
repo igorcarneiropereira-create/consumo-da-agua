@@ -5,60 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matemática Aplicada ao Consumo da Água</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#eef7ff;color:#1a2a3a}
-  header{background:linear-gradient(135deg,#0077b6,#00b4d8);color:white;padding:50px 20px;text-align:center}
-  header h1{font-size:32px}
-  header p{margin-top:10px;font-size:18px;opacity:.9}
-  nav{background:#023e8a;padding:12px;text-align:center;position:sticky;top:0}
-  nav a{color:white;margin:0 12px;text-decoration:none;font-weight:bold}
-  section{max-width:900px;margin:25px auto;background:white;padding:25px;border-radius:15px;box-shadow:0 3px 10px rgba(0,0,0,.1)}
-  h2{color:#0077b6;margin-bottom:12px}
-  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:15px}
-  .card{background:#caf0f8;padding:18px;border-radius<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matemática Aplicada ao Consumo da Água</title>
-<style>
 body{font-family:Arial;background:#eef7ff;color:#1a2a3a;margin:0;padding:0;text-align:center}
 header{background:#0077b6;color:white;padding:30px 20px}
-.card{background:white;margin:20px;padding:20px;border-radius:12px;max-width:600px;margin-left:auto;margin-right:auto;text-align:left}
-input{padding:10px;width:90%;margin:5px 0}
-button{background:#0077b6;color:white;border:none;padding:12px 20px;border-radius:8px}
+.card{background:white;margin:20px auto;padding:20px;border-radius:12px;max-width:650px;text-align:left;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+input{padding:10px;width:90%;margin:5px 0;border:1px solid #ccc;border-radius:6px}
+button{background:#0077b6;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;font-size:16px;width:100%;margin-top:5px}
+button:hover{background:#005f92}
+.barra{background:#e0e0e0;height:20px;border-radius:10px;overflow:hidden;margin-top:10px}
+#preenchimento{background:#00b4d8;height:100%;width:0%;transition:0.5s}
+.dica{background:#d8f3dc;padding:10px;border-radius:8px;margin:5px 0}
+.curio{background:#caf0f8;padding:12px;border-radius:8px;margin:8px 0}
+.problema{background:#fff3cd;padding:12px;border-radius:8px;margin:8px 0}
+.quiz{background:#e0e1dd;padding:12px;border-radius:8px;margin:8px 0}
+h2{color:#0077b6}
 </style>
 </head>
 <body>
 <header>
-<h1>Matemática Aplicada ao Consumo da Água</h1>
+<h1>💧 Matemática Aplicada ao Consumo da Água</h1>
 <p>Como a matemática ajuda a economizar água</p>
 </header>
 
 <div class="card">
-<h2>💧 Quanto você gasta?</h2>
-<p>Banho (minutos):</p>
+<h2>📱 Quanto você gasta?</h2>
+<p>Banho (minutos por dia):</p>
 <input type="number" id="banho" value="10">
 <p>Descargas por dia:</p>
 <input type="number" id="descarga" value="4">
+<p>Minutos com torneira aberta escovando os dentes:</p>
+<input type="number" id="dentes" value="2">
+<p>Quantas pessoas moram na sua casa?</p>
+<input type="number" id="pessoas" value="4">
 <br><br>
-<button onclick="calcular()">Calcular</button>
+<button onclick="calcular()">Calcular meu gasto</button>
 <p id="resultado"></p>
+<div class="barra"><div id="preenchimento"></div></div>
+<p id="comparacao"></p>
 </div>
 
 <div class="card">
-<h2>📊 Dicas</h2>
-<p>✅ Banho de 5 min economiza 45 litros</p>
-<p>✅ Feche a torneira ao escovar os dentes</p>
-<p>✅ Reuse a água da chuva</p>
+<h2>🌍 Você sabia? Curiosidades da Água</h2>
+<div class="curio">💧 <b>97,5%</b> da água do planeta é salgada. Só <b>2,5%</b> é doce e a gente pode beber!</div>
+<div class="curio">🥩 Para produzir <b>1kg de carne</b> são gastos <b>15.000 litros</b> de água!</div>
+<div class="curio">👕 Para fazer <b>1 calça jeans</b> são gastos <b>10.000 litros</b> de água!</div>
+<div class="curio">🚽 Uma torneira pingando gasta <b>46 litros por dia</b>! São 1.380 litros por mês jogados fora.</div>
+<div class="curio">🧍 O corpo humano é <b>70% água</b>. Por isso precisamos beber 2 litros por dia!</div>
+<div class="curio">🌧️ O Brasil tem <b>12%</b> de toda a água doce do mundo, mas ela não é bem distribuída.</div>
+</div>
+
+<div class="card">
+<h2>🧮 Desafios de Matemática da Água</h2>
+<div class="problema">
+<b>Desafio 1:</b> Se um banho de 15 min gasta 135 litros e um de 5 min gasta 45 litros. Quantos litros você economiza em 30 dias se diminuir o banho?<br><br>
+<button onclick="alert('Resposta: Você economiza 90 litros por dia. Em 30 dias = 2.700 litros! Dá pra encher 135 garrafas de 20L!')">Ver resposta</button>
+</div>
+<div class="problema">
+<b>Desafio 2:</b> Uma família de 4 pessoas gasta 600 litros por dia. Qual é a média de cada pessoa? Está acima ou abaixo do ideal da ONU (110L)?<br><br>
+<button onclick="alert('Resposta: 600 / 4 = 150 litros por pessoa. Está 40 litros ACIMA do ideal!')">Ver resposta</button>
+</div>
+<div class="problema">
+<b>Desafio 3:</b> Uma torneira pingando perde 1 litro a cada 30 minutos. Quantos litros ela perde em 1 dia (24h)?<br><br>
+<button onclick="alert('Resposta: 1 litro a cada 30 min = 2 litros por hora. 2 x 24 = 48 litros por dia!')">Ver resposta</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🎮 Quiz Rápido: Você economiza água?</h2>
+<div class="quiz">
+<p><b>1. Quantos litros tem um banho de 10 minutos?</b></p>
+<button onclick="alert('Errado! É 90 litros. 10 min x 9 litros = 90')">a) 20 litros</button>
+<button onclick="alert('Correto! 🎉 10 x 9 = 90 litros')">b) 90 litros</button>
+<button onclick="alert('Errado! É 90 litros')">c) 200 litros</button>
+</div>
+<div class="quiz">
+<p><b>2. O que gasta mais água?</b></p>
+<button onclick="alert('Correto! 🎉 Um banho de 15 min gasta 135L, a descarga só 6L')">a) Um banho de 15 minutos</button>
+<button onclick="alert('Errado! A descarga gasta só 6 litros')">b) Uma descarga</button>
+</div>
+<div class="quiz">
+<p><b>3. Quantos % do nosso corpo é água?</b></p>
+<button onclick="alert('Errado! É 70%')">a) 30%</button>
+<button onclick="alert('Correto! 🎉 Somos 70% água!')">b) 70%</button>
+</div>
+</div>
+
+<div class="card">
+<h2>📊 Dicas para economizar</h2>
+<div class="dica">✅ Banho de 5 min economiza 45 litros por dia = 1.350 litros por mês!</div>
+<div class="dica">✅ Feche a torneira ao escovar os dentes: economiza 12 litros por dia</div>
+<div class="dica">✅ Reuse a água da chuva para lavar o quintal</div>
+<div class="dica">✅ Lave o carro com balde, não com mangueira: economiza 300 litros!</div>
+<div class="dica">✅ Só ligue a máquina de lavar quando estiver cheia</div>
+<div class="dica">✅ Use a água do cozimento do macarrão para regar as plantas (depois que esfriar!)</div>
+</div>
+
+<div class="card">
+<h2>💡 Ciclo da Água</h2>
+<p><b>Evaporação ☀️ → Condensação ☁️ → Chuva 🌧️ → Infiltração 🌱 → Evaporação de novo!</b></p>
+<p>A água que você bebe hoje pode ser a mesma que os dinossauros beberam há milhões de anos! A água não acaba, ela só muda de lugar. Por isso temos que cuidar dela.</p>
 </div>
 
 <script>
 function calcular(){
-let b=document.getElementById('banho').value*9;
-let d=document.getElementById('descarga').value*6;
-let total=b+d;
-document.getElementById('resultado').innerHTML="Você gasta <b>"+total+" litros</b> por dia só com banho e descarga!";
+let b = document.getElementById('banho').value * 9;
+let d = document.getElementById('descarga').value * 6;
+let e = document.getElementById('dentes').value * 6;
+let pessoas = document.getElementById('pessoas').value;
+let total = b + d + e;
+let mes = total * 30;
+let familiaMes = mes * pessoas;
+let ideal = 110;
+
+document.getElementById('resultado').innerHTML = 
+"Você gasta <b>" + total + " litros por dia</b>!<br>" +
+"Isso dá <b>" + mes + " litros por mês só você!</b><br>" +
+"Sua família toda gasta <b>" + familiaMes + " litros por mês!</b>";
+
+let porcentagem = Math.min((total / 200) * 100, 100);
+document.getElementById('preenchimento').style.width = porcentagem + "%";
+
+if(total <= ideal){
+document.getElementById('comparacao').innerHTML = "🎉 Parabéns! Você está abaixo do ideal da ONU (110L por dia)";
+document.getElementById('preenchimento').style.background = "#2dc653";
+} else {
+document.getElementById('comparacao').innerHTML = "⚠️ Você está " + (total - ideal) + " litros acima do ideal da ONU. Que tal diminuir o banho em 5 min?";
+document.getElementById('preenchimento').style.background = "#ef476f";
+}
 }
 </script>
 </body>
